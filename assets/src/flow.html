@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:960px;height:540px;padding:30px 40px}
+h2{font:700 26px/1.15 Inter;letter-spacing:-.02em;margin:10px 0 4px}
+.sub{font:400 14px Inter;color:var(--text-secondary)}
+.lane{margin-top:20px}
+.lane .lb{font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:6px}
+.jobs{display:flex;gap:8px}
+.job{height:46px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);position:relative;overflow:hidden;font:600 14px 'JetBrains Mono';display:flex;align-items:center;padding-left:12px;white-space:nowrap}
+.job i{position:absolute;left:0;top:0;bottom:0;background:rgba(231,102,36,.35);width:0}
+.job span{position:relative}
+.frames{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:6px}
+.frames div{aspect-ratio:16/9;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.frames img{width:100%;height:100%;object-fit:cover;display:block}
+.qa{margin-top:18px;padding:14px 18px;font:500 15px/1.5 'JetBrains Mono'}
+.r{color:var(--sonnet);font-weight:700}
+</style></head><body><div class="frame">
+<div class="eyebrow">brq-mcp · queue_add x4 → brq-worker → render_status / qa_summary / contact_sheet</div>
+<h2>Queued over MCP, rendered by the worker, checked by QA</h2><div class="sub" id="sub"></div>
+<div class="lane"><div class="lb">QUEUE (real timings from analysis/results.json)</div><div class="jobs" id="jobs"></div></div>
+<div class="lane"><div class="lb" id="flb">frames/shot-b</div><div class="frames" id="fr"></div></div>
+<div class="card qa" id="qa"></div></div>
+<script>
+sub.textContent=D.blender+" · "+D.settings;
+const tot=D.jobs.reduce((s,j)=>s+j.wall_s,0),T0=0.6,SC=6.6;           // animation seconds for the whole queue
+let acc=0;const J=D.jobs.map(j=>{const a=acc;acc+=j.wall_s;return {...j,a:T0+SC*a/tot,b:T0+SC*acc/tot}});
+jobs.innerHTML=J.map(j=>`<div class="job" style="width:${100*j.wall_s/tot*0.86}%"><i></i><span>${j.name}</span></div>`).join("");
+const b=D.jobs.find(j=>j.name=="shot-b").frames;
+fr.innerHTML=Array.from({length:8},(_,i)=>`<div><img src="" style="display:none"></div>`).join("");
+const imgs=[...fr.querySelectorAll("img")],bars=[...document.querySelectorAll(".job i")];
+function render(t){
+  J.forEach((j,k)=>bars[k].style.width=100*Math.min(1,Math.max(0,(t-j.a)/(j.b-j.a)))+"%");
+  const sb=J[1];const p=Math.min(1,Math.max(0,(t-sb.a)/(sb.b-sb.a)));
+  imgs.forEach((im,i)=>{const on=p>=(i+1)/8;im.style.display=on?"block":"none";im.src=on?`../sheet-shot-b-${i}.png`:""});
+  const qj=J[3],o=D.qa_report.overlaps[0];
+  qa.innerHTML=t<qj.a?`<span style="color:var(--text-tertiary)">qa-all waiting in queue...</span>`:t<qj.b?`qa-all running: sampling frames 1..48 every 6...`:
+   `qa_summary → ok=<span class="r">${D.qa_report.ok}</span>, ${D.qa_report.objects} objects, <span class="r">${o.a} x ${o.b}</span> overlap in frames <span class="r">${o.frames.join(", ")}</span>`;
+}
+render(0);
+</script></body></html>

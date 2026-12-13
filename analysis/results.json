@@ -1,0 +1,86 @@
+{
+ "blender": "Blender 5.2.4 LTS",
+ "machine": "Windows-11-10.0.26300-SP0",
+ "cpu_count": 32,
+ "date": "2026-12-13",
+ "settings": "480x270, Cycles CPU, 16 samples, BELOW_NORMAL priority",
+ "jobs": [
+  {
+   "name": "shot-a",
+   "task": "render",
+   "wall_s": 6.1,
+   "exit": 0,
+   "frames": 8,
+   "s_per_frame_wall": 0.76,
+   "s_per_frame_steady": 0.41
+  },
+  {
+   "name": "shot-b",
+   "task": "render",
+   "wall_s": 6.1,
+   "exit": 0,
+   "frames": 8,
+   "s_per_frame_wall": 0.76,
+   "s_per_frame_steady": 0.34
+  },
+  {
+   "name": "shot-c",
+   "task": "render",
+   "wall_s": 6.1,
+   "exit": 0,
+   "frames": 8,
+   "s_per_frame_wall": 0.76,
+   "s_per_frame_steady": 0.34
+  },
+  {
+   "name": "qa-all",
+   "task": "qa",
+   "wall_s": 3.0,
+   "exit": 0
+  }
+ ],
+ "jobs_queued": 4,
+ "render_status_while_running": {
+  "running": {
+   "name": "shot-a",
+   "task": "render",
+   "blend": "demo.blend",
+   "pid": 64384,
+   "started": "2026-12-13T23:18:19"
+  },
+  "recent_frames": []
+ },
+ "qa_summary_ms": 3,
+ "qa_summary": {
+  "name": "qa-all",
+  "mtime": "2026-12-13 23:18:39",
+  "summary": {
+   "ok": false,
+   "objects": 3,
+   "overlaps": 1
+  }
+ },
+ "qa_report": {
+  "ok": false,
+  "objects": 3,
+  "overlaps": [
+   {
+    "a": "Pillar",
+    "b": "Ball",
+    "frames": [
+     19,
+     25,
+     31
+    ]
+   }
+  ]
+ },
+ "contact_sheet_s": [
+  0.065,
+  0.049,
+  0.044
+ ],
+ "frames_rendered": 24,
+ "render_wall_s_total": 18.3,
+ "time_per_frame_wall_s": 0.76
+}

@@ -1,0 +1,15 @@
+MCP tools: queue_view, queue_add, queue_hold, render_status, qa_summary, previews_today, contact_sheet
+queued 4 jobs
+shot-a: exit=0 6.1s 8 frames
+shot-b: exit=0 6.1s 8 frames
+shot-c: exit=0 6.1s 8 frames
+qa-all: exit=0 3.0s
+qa: ok=False objects=3 overlaps=[('Pillar', 'Ball', [19, 25, 31])]
+contact_sheet shot-a: 0.07s
+contact_sheet shot-b: 0.05s
+contact_sheet shot-c: 0.04s
+frames=24 wall/frame=0.76s
+
+real	0m27.713s
+user	0m0.015s
+sys	0m0.031s

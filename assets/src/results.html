@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:720px;padding:48px 64px}
+h2{font:700 36px/1.1 Inter;letter-spacing:-.025em;margin:12px 0 6px}
+.lead{font:400 17px Inter;color:var(--text-secondary)}
+.sheets{margin-top:22px;display:grid;gap:10px}
+.sh{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.sh .t{font:500 13px/1.5 'JetBrains Mono';color:var(--text-secondary)} .sh .t b{color:var(--text-primary);display:block;font-size:15px}
+.sh img{width:100%;border-radius:6px;display:block;border:1px solid var(--line)}
+.sh.hit img{border-color:var(--sonnet);box-shadow:0 0 0 2px rgba(231,102,36,.35)}
+.row{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;margin-top:20px}
+.card{padding:16px 20px}
+pre{font:400 14px/1.5 'JetBrains Mono';color:#cfcfcf;margin-top:8px}
+.k{color:var(--text-tertiary)} .r{color:var(--sonnet);font-weight:700}
+table{width:100%;border-collapse:collapse;font:500 14px 'JetBrains Mono';margin-top:8px}
+td,th{text-align:right;padding:3px 0;color:var(--text-secondary);font-weight:500} th{color:var(--text-tertiary);font-size:12px} td:first-child,th:first-child{text-align:left;color:var(--text-primary)}
+</style></head><body><div class="frame">
+<div class="eyebrow">MEASURED · real contact sheets from the run · 480x270, 16 samples</div>
+<h2>Three shots rendered, one overlap flagged</h2>
+<div class="lead">Each row is one <span class="mono" style="color:var(--text-primary)">contact_sheet</span> call (8 frames). The orange row contains the clipped ball.</div>
+<div class="sheets" id="sh"></div>
+<div class="row">
+ <div class="card"><div class="eyebrow">analysis/results.json · qa_report</div><pre id="qa"></pre></div>
+ <div class="card"><div class="eyebrow">per job</div><table id="tb"></table></div>
+</div></div>
+<script>
+const rng={"shot-a":"1-8","shot-b":"19-26","shot-c":"37-44"};
+D.jobs.filter(j=>j.task=="render").forEach((j,i)=>{
+  const hit=j.name=="shot-b";
+  sh.insertAdjacentHTML("beforeend",`<div class="sh ${hit?'hit':''}"><div class="t"><b>${j.name}</b>frames ${rng[j.name]}<br>sheet ${(D.contact_sheet_s[i]*1000).toFixed(0)} ms</div><img src="../sheet-${j.name}.png"></div>`);
+});
+const o=D.qa_report.overlaps[0];
+qa.innerHTML=`{ <span class="k">"ok"</span>: <span class="r">${D.qa_report.ok}</span>,\n  <span class="k">"objects"</span>: ${D.qa_report.objects},\n  <span class="k">"overlaps"</span>: [{ <span class="k">"a"</span>: "${o.a}", <span class="k">"b"</span>: "${o.b}",\n     <span class="k">"frames"</span>: <span class="r">[${o.frames.join(", ")}]</span> }] }`;
+tb.innerHTML="<tr><th>job</th><th>wall s</th><th>frames</th><th>s / frame*</th></tr>"+D.jobs.map(j=>`<tr><td>${j.name}</td><td>${j.wall_s.toFixed(1)}</td><td>${j.frames??"-"}</td><td>${j.s_per_frame_steady??"-"}</td></tr>`).join("")+`<tr><td colspan=4 style="color:var(--text-tertiary);font-size:11px;padding-top:6px">* from frame-file timestamps, start-up excluded</td></tr>`;
+</script></body></html>

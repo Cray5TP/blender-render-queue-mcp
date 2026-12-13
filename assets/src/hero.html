@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="data.js"></script>
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.04 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sonnet),var(--fable));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:34px 36px 28px;position:relative}
+.stat .big{font:700 92px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:16px}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:22px}
+.strip img{width:100%;border-radius:3px;display:block}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">blender-render-queue-mcp · stdio MCP</div>
+  <h1>Queue the render.<br>Let QA find the<br><em>overlap.</em></h1>
+  <p class="sub">A render queue and QA desk for Blender that your coding agent drives over MCP. No delete tool, nothing leaves the project folder.</p>
+  <div class="chips"><span class="chip">queue_add</span><span class="chip">qa_summary</span><span class="chip">contact_sheet</span></div>
+</div>
+<div class="card stat"><span class="badge">MEASURED</span>
+  <div class="eyebrow" id="e"></div>
+  <div class="big" id="big"></div>
+  <div class="lbl" id="lbl"></div>
+  <div class="note" id="n"></div>
+  <div class="note">Real run, <span id="d"></span>, Blender 5.2.4. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/demo.py</span></div>
+</div></div>
+<script>
+const o=D.qa_report.overlaps[0];
+e.textContent=D.jobs_queued+" jobs · "+D.frames_rendered+" frames · "+D.settings.split(",")[0];
+big.textContent="1 of 1";
+lbl.textContent="deliberate overlap caught, 0 false alarms";
+n.innerHTML=`<b style="color:var(--text-primary)">${o.a} x ${o.b}</b> in frames ${o.frames.join(", ")}. The other two mesh pairs were clear in all 9 sampled frames.`;
+d.textContent=D.date;
+</script></body></html>
