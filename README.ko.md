@@ -26,6 +26,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="MCP로 작업 4개를 넣고 워커가 렌더, QA가 겹침을 보고해요" width="88%"></p>
 
+## 전후 비교
+
+<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+
+왼쪽은 큐가 내놓은 그대로의 결과로, 폴더 3개에 흩어진 프레임이에요. 오른쪽은 샷 하나의 `contact_sheet`와 일부러 만든 겹침을 알려 주는 `qa_summary` 결과예요. 둘 다 실제 실행에서 나왔고 `BRQ_BLENDER=<blender> python analysis/before_after.py`로 만들어요.
+
 ## 🤔 왜 만들었나요
 
 에이전트에게 렌더를 맡기면 세 가지가 자주 틀어져요. 같은 샷을 두 번 넣고, 지금 뭐가 돌아가는지 잊고, Blender를 열지 않고는 두 물체가 겹쳤는지 말해 주지 못해요. 이 서버는 텍스트 파일 큐, 워커, 메시 겹침 검사기, 컨택트 시트를 주고 가장 위험한 동작 하나를 없앴어요. 삭제 도구가 없고, 모든 경로는 프로젝트 폴더 안에 있어야 해요.

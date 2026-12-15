@@ -26,6 +26,12 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Four jobs queued over MCP, rendered by the worker, QA reports the overlap" width="88%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: the queue's raw output, three folders of loose frames. Right: `contact_sheet` of one shot plus the `qa_summary` result for the deliberate overlap. Both come from a real run: `BRQ_BLENDER=<blender> python analysis/before_after.py`.
+
 ## 🤔 Why
 
 When an agent renders for you, three things go wrong: it queues the same shot twice, it loses track of what is running, and it cannot tell you that two objects intersect without opening Blender. This server gives it a text-file queue, a worker, a mesh-overlap checker and contact sheets, and takes away the one dangerous verb: there is no delete tool, and every path must stay inside one project folder.
