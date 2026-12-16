@@ -26,6 +26,10 @@
 
 <p align="center"><img src="assets/flow.gif" alt="Four jobs queued over MCP, rendered by the worker, QA reports the overlap" width="88%"></p>
 
+## 🌱 New here?
+
+Rendering means turning a 3D scene into pictures, and long renders are often lined up one after another. If you ask an AI coding assistant to manage that, it can lose track of what is running, queue the same shot twice, or never notice that two objects pass through each other. This project gives the assistant a simple list of jobs, a helper that runs them in Blender, a checker that spots objects overlapping, and picture grids to review the frames. It is also built so the assistant can never delete your files. It is for people who let an AI assistant run Blender renders for them. The headline "1 of 1" means we hid one overlap on purpose (a ball sinking into a pillar), and the checker found exactly that one and raised nothing else.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -95,6 +99,8 @@ One real end-to-end run on 2026-12-13: Windows 11, 32 logical CPUs, Blender 5.2.
 - **Start-up dominates tiny jobs.** Each job launches a new Blender: a render job took 6.1 s wall for 8 frames at 0.34-0.41 s each (about 3 s of pure rendering), the rest is start-up and loading. For many short jobs, give each job more frames.
 - **Job wall times are rounded to about a second** because the demo polls `render_status` once per second while the worker runs.
 
+**How to read the numbers:** for the QA check, "1 / 1 planted overlap found, 0 false alarms" is the best possible result: it found the real problem and stayed quiet about the clean parts. Time per frame (0.34 to 0.41 s) is lower-is-better but only describes this tiny 480x270 demo scene, so a real production frame will take far longer. The per-frame time is smaller than the 0.76 s figure because the second one also counts the time to start Blender each time, which is why many very short jobs feel slow. The contact sheet at about 50 ms is instant for a human.
+
 <table><tr>
 <td width="50%"><img src="assets/sheet-shot-b.png" alt="Fig. 1"><br><sub><b>Fig. 1</b> Real contact sheet of shot-b (frames 19-26): the ball sinks into the pillar, QA flags frames 19, 25, 31.</sub></td>
 <td width="50%"><img src="assets/sheet-shot-a.png" alt="Fig. 2"><br><sub><b>Fig. 2</b> shot-a (frames 1-8): clear, no overlap reported.</sub></td>
@@ -160,6 +166,31 @@ There is deliberately no delete tool.
 pip install -e ".[test]" && pytest
 BRQ_BLENDER=/path/to/blender python analysis/demo.py     # reproduces the Results table
 ```
+
+## 📖 Words used here
+
+- **Render / frame / shot:** rendering turns a 3D scene into pictures. A frame is one picture, and a shot is a run of frames from one camera view.
+- **Render queue / worker:** a queue is a to-do list of render jobs; the worker is the program that takes jobs from it one by one and runs them.
+- **Blender / `.blend` / Cycles:** a free 3D program, its project file type, and its realistic renderer.
+- **Sample / CPU / GPU:** samples are the number of tries per pixel (more is cleaner and slower). CPU is the main processor and GPU the graphics card.
+- **MCP (Model Context Protocol) / stdio:** a standard way for an AI assistant to use outside tools. stdio means the assistant talks to the tool through the program's text input and output, so no network is needed.
+- **Agent / coding agent:** an AI assistant that takes actions on your computer, such as Claude Code or Claude Desktop.
+- **QA (quality assurance):** an automatic check for mistakes.
+- **Overlap / intersect:** two objects that pass through each other when they should not.
+- **BVH tree:** a data structure that makes it fast to test whether two 3D shapes touch.
+- **Object space / world space:** coordinates measured from the object itself or from the whole scene. Comparing objects in the wrong one gave false overlaps earlier.
+- **Contact sheet:** many frames arranged in one grid picture so you can review them at a glance.
+- **Scalars:** plain single numbers, used so the report stays short.
+- **Priority (below normal):** the computer is told that this job is less urgent, so the PC stays usable while it renders.
+- **Exit code 0:** a program's way of saying "finished without errors".
+- **Logical CPUs:** the number of processing threads the computer can run at once.
+- **Environment variable:** a named setting such as `BRQ_PROJECT_DIR` that you set outside the program.
+- **PATH:** the list of folders where the computer looks for programs such as `ffmpeg`.
+- **ffmpeg / Pillow:** ffmpeg reads video files; Pillow is a Python picture library.
+- **Locking:** a way to stop two programs from editing the same file at once. This tool has none (see Limits).
+- **Tab-separated / JSON / PNG / mp4:** a text layout with tab characters between fields, a data text file, and picture and video file types.
+- **ms / s:** milliseconds (a thousandth of a second) and seconds.
+- **MIT:** a licence that lets you use and change the code freely.
 
 ## ⭐ If this helped
 
