@@ -14,11 +14,18 @@ from pathlib import Path
 import matplotlib
 from PIL import Image, ImageDraw, ImageFont
 
+KO = "--ko" in sys.argv  # Korean twin (reuses the English panels, no demo re-run): python analysis/before_after.py --ko
 W, PAD, PH = 1600, 40, 620  # canvas width, padding, panel image height
 BG, PANEL, FG, DIM = (24, 24, 27), (39, 39, 42), (244, 244, 245), (161, 161, 170)
 
 
 def _font(size, bold=False):
+    if KO:  # Hangul-capable system font (Windows: Malgun Gothic)
+        for n in ("malgunbd.ttf" if bold else "malgun.ttf", "NanumGothic.ttf", "NotoSansCJK-Regular.ttc"):
+            try:
+                return ImageFont.truetype(n, size)
+            except OSError:
+                pass
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / name), size)
 
@@ -45,13 +52,13 @@ def compose(before, after, cap_before, cap_after, out):
     ph = max(im.height for im in ims) + 24
     canvas = Image.new("RGB", (W, PAD + 70 + ph + 120), BG)
     d = ImageDraw.Draw(canvas)
-    for k, (im, label, cap, col) in enumerate(zip(ims, ("Before", "After"), (cap_before, cap_after),
+    for k, (im, label, cap, col) in enumerate(zip(ims, (("이전", "이후") if KO else ("Before", "After")), (cap_before, cap_after),
                                                   ((239, 120, 70), (52, 211, 153)))):
         x = PAD + k * (pw + PAD)
         d.text((x, PAD), label, font=_font(34, True), fill=col)
         d.rounded_rectangle((x, PAD + 70, x + pw, PAD + 70 + ph), 12, fill=PANEL)
         canvas.paste(im, (x + (pw - im.width) // 2, PAD + 70 + (ph - im.height) // 2))
-        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 62)), font=_font(19), fill=DIM, spacing=6)
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 44 if KO else 62)), font=_font(19), fill=DIM, spacing=6)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out)
 
@@ -74,7 +81,32 @@ def listing(project):
     return img
 
 
+def main_ko():
+    """Same panels as the English image (cropped out of it), Korean labels and captions."""
+    en = Image.open(ROOT / "assets" / "before-after.png").convert("RGB")
+    pw, ph = (W - 3 * PAD) // 2, en.height - PAD - 70 - 120
+    panels = [en.crop((PAD + k * (pw + PAD), PAD + 70, PAD + k * (pw + PAD) + pw, PAD + 70 + ph)) for k in (0, 1)]
+    left = panels[0]  # the listing image has one English line at its bottom: repaint it in Korean
+    sc, ox = (pw - 24) / 760, 12
+    oy = (ph - round(330 * sc)) // 2
+    d = ImageDraw.Draw(left)
+    d.rectangle((ox, oy + int(296 * sc), ox + pw - 24, oy + round(330 * sc)), fill=(30, 30, 33))
+    d.text((ox + 20 * sc, oy + 297 * sc), "파일 24개. 어느 것에 겹침이 있을까요?", font=_font(14), fill=(239, 120, 70))
+    canvas = Image.new("RGB", (W, en.height), BG)
+    d = ImageDraw.Draw(canvas)
+    caps = ("원본 대기열 출력: 흩어진 PNG가 든 폴더 3개, 어느 프레임에 문제가 있는지 알려 주는 것이 없어요",
+            "shot-b의 contact_sheet() + qa_summary: ok=False, Pillar와 Ball이 프레임 [19, 25, 31]에서 겹쳐요")
+    for k, (im, label, cap, col) in enumerate(zip(panels, ("이전", "이후"), caps, ((239, 120, 70), (52, 211, 153)))):
+        x = PAD + k * (pw + PAD)
+        d.text((x, PAD), label, font=_font(34, True), fill=col)
+        canvas.paste(im, (x, PAD + 70))
+        d.multiline_text((x, PAD + 70 + ph + 18), "\n".join(textwrap.wrap(cap, 44)), font=_font(19), fill=DIM, spacing=6)
+    canvas.save(ROOT / "assets" / "before-after.ko.png")
+
+
 def main():
+    if KO:
+        return main_ko()
     a = sys.argv[1:]
     if "--project" in a:
         project = Path(a[a.index("--project") + 1])

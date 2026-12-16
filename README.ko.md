@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="렌더를 큐에 넣고 QA가 겹침을 찾게 하세요. 의도한 겹침 1개 중 1개 발견, 오탐 0." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="렌더를 큐에 넣고 QA가 겹침을 찾게 하세요. 의도한 겹침 1개 중 1개 발견, 오탐 0." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -22,13 +22,13 @@
 
 <p align="center"><a href="#-설치">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="README.md">🇺🇸 English</a></p>
 
-<p align="center"><img src="assets/results.png" alt="실제 실행의 컨택트 시트 3장과 QA 리포트" width="100%"></p>
+<p align="center"><img src="assets/results.ko.png" alt="실제 실행의 컨택트 시트 3장과 QA 리포트" width="100%"></p>
 
 <p align="center"><img src="assets/flow.gif" alt="MCP로 작업 4개를 넣고 워커가 렌더, QA가 겹침을 보고해요" width="88%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="전후 비교" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="전후 비교" width="100%"></p>
 
 왼쪽은 큐가 내놓은 그대로의 결과로, 폴더 3개에 흩어진 프레임이에요. 오른쪽은 샷 하나의 `contact_sheet`와 일부러 만든 겹침을 알려 주는 `qa_summary` 결과예요. 둘 다 실제 실행에서 나왔고 `BRQ_BLENDER=<blender> python analysis/before_after.py`로 만들어요.
 
@@ -100,7 +100,7 @@ Claude Desktop(`claude_desktop_config.json`):
 <td width="50%"><img src="assets/sheet-shot-a.png" alt="그림 2"><br><sub><b>그림 2</b> shot-a(프레임 1-8): 겹침 없음.</sub></td>
 </tr><tr>
 <td><img src="assets/sheet-shot-c.png" alt="그림 3"><br><sub><b>그림 3</b> shot-c(프레임 37-44): 카메라에서는 공이 상자 뒤로 지나가지만 교차하지는 않아요.</sub></td>
-<td><img src="assets/results.png" alt="그림 4"><br><sub><b>그림 4</b> <code>analysis/results.json</code>의 시트, QA 리포트, 작업별 시간.</sub></td>
+<td><img src="assets/results.ko.png" alt="그림 4"><br><sub><b>그림 4</b> <code>analysis/results.json</code>의 시트, QA 리포트, 작업별 시간.</sub></td>
 </tr></table>
 
 ## ⚙️ 동작 방식
